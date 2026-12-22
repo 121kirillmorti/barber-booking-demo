@@ -2,256 +2,91 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Бритва — онлайн-запись (демо)</title>
-<style>
-:root{--ink:#0c0c0d;--muted:#6b6b72;--glass:rgba(255,255,255,.55);--edge:rgba(255,255,255,.7);--r:22px}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#eceef2;min-height:100vh;position:relative;overflow-x:hidden}
-.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;z-index:-1}
-.b1{width:420px;height:420px;background:#c7c9d6;top:-120px;left:-80px}
-.b2{width:380px;height:380px;background:#d9d2c9;bottom:-120px;right:-60px}
-.wrap{max-width:980px;margin:0 auto;padding:24px 18px 60px}
-header{display:flex;justify-content:space-between;align-items:center;padding:10px 0 26px}
-.logo{font-weight:800;letter-spacing:.04em;font-size:20px}
-.glass{background:var(--glass);border:1px solid var(--edge);border-radius:var(--r);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 10px 40px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.8)}
-.hero{padding:38px 32px;display:grid;gap:14px}
-h1{font-size:clamp(28px,5vw,44px);line-height:1.08;margin:0;letter-spacing:-.02em}
-.hero p{margin:0;color:var(--muted);font-size:17px;max-width:520px}
-.btn{appearance:none;border:0;background:var(--ink);color:#fff;padding:14px 22px;border-radius:14px;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s,opacity .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
-.btn.ghost{background:rgba(12,12,13,.07);color:var(--ink)}
-.btn.small{padding:8px 12px;font-size:14px;border-radius:10px}
-.grid{display:grid;gap:18px;margin-top:22px}
-@media(min-width:820px){.grid{grid-template-columns:1.15fr .85fr;align-items:start}}
-.card{padding:24px}
-h2{font-size:20px;margin:0 0 14px}
-.step{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
-.svc{display:grid;gap:10px}
-.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;border:1px solid rgba(12,12,13,.08);background:rgba(255,255,255,.5);cursor:pointer;transition:.15s}
-.opt small{color:var(--muted);display:block;margin-top:2px}
-.opt.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.opt.on small{color:#bdbdc4}
-.price{font-weight:700;white-space:nowrap}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.chip{padding:10px 14px;border-radius:14px;border:1px solid rgba(12,12,13,.1);background:rgba(255,255,255,.6);cursor:pointer;font-size:15px;user-select:none;text-align:center;min-width:64px}
-.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.chip.off{opacity:.3;text-decoration:line-through;cursor:not-allowed}
-.chip .wd{font-size:12px;opacity:.7}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:12px}
-input,textarea{width:100%;padding:13px 14px;border-radius:14px;border:1px solid rgba(12,12,13,.12);background:rgba(255,255,255,.75);font:inherit;font-size:16px;color:var(--ink)}
-input:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:0}
-label{display:grid;gap:6px;font-size:14px;color:var(--muted);margin-top:12px}
-.summary{margin:0 0 6px;padding:14px;border-radius:16px;background:rgba(12,12,13,.04);font-size:15px;line-height:1.6}
-.err{color:#b42318;font-size:14px;min-height:20px;margin-top:10px}
-.ok{padding:14px;border-radius:16px;background:#e9f7ef;color:#11653a;font-weight:600;margin-top:12px;line-height:1.4}
-.list{display:grid;gap:10px;margin-top:10px}
-.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.6);border:1px solid rgba(12,12,13,.08);font-size:15px}
-.muted{color:var(--muted);font-size:14px}
-footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
-footer a{color:var(--ink)}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бритва: барбершоп с онлайн-записью. Демо-сайт</title>
+<meta name="description" content="Демо-сайт барбершопа: выберите стрижку, мастера и время. Слово на первом экране обрастает волосами, а бритва их снимает.">
+<meta name="theme-color" content="#F4A8A0">
+<meta property="og:title" content="Бритва, барбершоп с онлайн-записью">
+<meta property="og:description" content="Выберите стрижку, мастера и время. Демо-сайт.">
+<meta property="og:image" content="https://121kirillmorti.github.io/barber-booking-demo/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23F4A8A0'/><path d='M12 4h8v18h-8z' fill='%233A0F12'/><path d='M14 22h4v7h-4z' fill='%230B4F55'/></svg>">
+<link rel="preload" href="fonts/google-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="blob b1"></div><div class="blob b2"></div>
-<div class="wrap">
-  <header>
-    <div class="logo">БРИТВА</div>
-    <button class="btn ghost small" id="myBtn">Мои записи (<span id="cnt">0</span>)</button>
-  </header>
-
-  <section class="glass hero">
-    <div class="muted">Барбершоп · демо онлайн-записи</div>
-    <h1>Запись за 30 секунд.<br>Без звонков и переписок.</h1>
-    <p>Выбираете услугу, мастера и время. Занятые слоты скрываются сами, а длинные услуги занимают нужное время.</p>
-    <div><a class="btn" href="#book">Выбрать время</a></div>
-  </section>
-
-  <div class="grid" id="book">
-    <section class="glass card">
-      <div class="step">Шаг 1</div><h2>Услуга</h2>
-      <div class="svc" id="svc"></div>
-
-      <div class="step" style="margin-top:22px">Шаг 2</div><h2>Мастер</h2>
-      <div class="row" id="masters"></div>
-
-      <div class="step" style="margin-top:22px">Шаг 3</div><h2>Дата и время</h2>
-      <div class="row" id="dates"></div>
-      <div class="slots" id="slots"></div>
-    </section>
-
-    <section class="glass card">
-      <div class="step">Шаг 4</div><h2>Ваши данные</h2>
-      <div class="summary" id="sum"></div>
-      <label>Имя<input id="name" autocomplete="name" placeholder="Как к вам обращаться"></label>
-      <label>Телефон<input id="phone" inputmode="tel" autocomplete="tel" placeholder="+7 777 000 00 00"></label>
-      <label>Комментарий<textarea id="note" rows="2" placeholder="Необязательно"></textarea></label>
-      <div class="err" id="err"></div>
-      <button class="btn" id="go" style="width:100%;margin-top:6px" disabled>Записаться</button>
-      <div id="done"></div>
-    </section>
+<main>
+<section class="hero" id="top">
+  <div class="stage">
+    <canvas class="base" aria-hidden="true"></canvas>
+    <canvas class="hair" aria-hidden="true"></canvas>
+    <header class="nav">
+      <a class="logo" href="#top">Бритва</a>
+      <nav aria-label="Разделы"><a class="wide" href="#length">Длина</a><a class="wide" href="#book">Запись</a><a href="#mine">Мои записи<span id="cnt" hidden></span></a></nav>
+    </header>
+    <div class="copy">
+      <h1>Обросли? Запишитесь на стрижку</h1>
+      <div>
+        <p>Мастер и свободное время видны сразу, звонить не нужно. Стрижка от&nbsp;3&nbsp;000&nbsp;₸.</p>
+        <a class="btn" href="#book">Выбрать время</a>
+      </div>
+    </div>
+    <div class="word" aria-hidden="true"><span>бритва</span></div>
+    <svg class="razor" viewBox="0 0 150 720" aria-hidden="true">
+      <path d="M62 470 Q60 440 58 424 L88 424 Q88 446 90 470 Z" fill="#8FB0B2"/>
+      <path d="M34 26 Q34 10 50 10 L96 10 Q112 10 112 26 L112 408 Q112 424 96 424 L46 424 Q34 424 34 410 Z" fill="#C9DEDD"/>
+      <path d="M34 26 Q34 10 50 10 L58 10 L58 424 L46 424 Q34 424 34 410 Z" fill="#7FA3A6"/>
+      <path d="M100 10 Q112 11 112 26 L112 408 Q112 423 100 424 Z" fill="#fff"/>
+      <path d="M52 462 Q52 450 76 450 Q100 450 100 464 Q102 580 122 672 Q126 708 98 710 Q74 712 66 676 Q50 590 52 462 Z" fill="#0B4F55"/>
+      <circle cx="76" cy="474" r="8" fill="#F4A8A0"/>
+    </svg>
   </div>
+</section>
 
-  <section class="glass card" id="mine" hidden style="margin-top:18px">
-    <h2>Мои записи</h2>
-    <div class="muted">Записи хранятся в этом браузере. Можно отменить.</div>
-    <div class="list" id="list"></div>
-  </section>
+<section class="length" id="length" aria-labelledby="h-length">
+  <div class="length__pic" aria-hidden="true"><canvas class="base"></canvas><canvas class="hair"></canvas></div>
+  <div class="length__txt">
+    <h2 id="h-length">Сколько оставить</h2>
+    <p>Мастер спросит длину в миллиметрах. Посмотрите, как она выглядит и что с ней станет через пару недель.</p>
+    <fieldset class="row"><legend>Длина после стрижки</legend><div id="mm"></div></fieldset>
+    <label class="range" for="weeks"><span id="weeksT"></span><input id="weeks" type="range" min="0" max="8" step="1" value="0"></label>
+    <p class="note" id="mmNote" aria-live="polite"></p>
+    <button class="btn light" id="take" type="button"></button>
+  </div>
+</section>
 
-  <footer>Демо-проект, данные только в этом браузере. Сделал <a href="https://github.com/121kirillmorti">Дмитрий</a></footer>
-</div>
+<section class="book" id="book" aria-labelledby="h-book">
+  <h2 id="h-book">Запись</h2>
+  <noscript><p>Для записи включите в браузере JavaScript.</p></noscript>
+  <form id="form" novalidate>
+    <div class="steps">
+      <fieldset class="svc"><legend>Что делаем</legend><div id="svc"></div></fieldset>
+      <fieldset class="row"><legend>Мастер</legend><div id="masters"></div></fieldset>
+      <fieldset class="row days"><legend>День</legend><div id="dates"></div></fieldset>
+      <fieldset class="row slots"><legend>Время</legend><div id="slots"></div><p class="note" id="noslots" hidden>На этот день всё занято. Посмотрите соседний день или другого мастера.</p></fieldset>
+    </div>
+    <div class="ticket">
+      <h3 id="sumT"></h3>
+      <p id="sum"></p>
+      <label for="name">Имя</label><input id="name" autocomplete="name" aria-describedby="err">
+      <label for="phone">Телефон</label><input id="phone" type="tel" autocomplete="tel" placeholder="+7 777 000 00 00" aria-describedby="err">
+      <label for="note">Комментарий, если нужен</label><textarea id="note" rows="2"></textarea>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn pink" id="go">Записаться</button>
+      <p class="done" id="done" role="status"></p>
+    </div>
+  </form>
+</section>
 
-<script>
-const SERVICES=[
-  {id:'cut',name:'Мужская стрижка',sub:'60 мин',price:4000,min:60},
-  {id:'beard',name:'Уход за бородой',sub:'30 мин',price:2500,min:30},
-  {id:'combo',name:'Стрижка + борода',sub:'90 мин',price:6000,min:90},
-  {id:'kids',name:'Детская стрижка',sub:'45 мин',price:3000,min:45}
-];
-const MASTERS=['Арман','Серик','Тимур'];
-const KEY='britva_bookings';
-const WD=['вс','пн','вт','ср','чт','пт','сб'];
-const MONTHS=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>n.toLocaleString('ru-RU')+' ₸';
-const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const fmtDate=v=>{const d=new Date(v+'T00:00:00');return WD[d.getDay()]+', '+d.getDate()+' '+MONTHS[d.getMonth()];};
-// Если localStorage недоступен (например, встроенный просмотр), держим записи в памяти страницы.
-let MEM=[];
-const getBookings=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){return MEM;}};
-const setBookings=v=>{MEM=v;try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}};
-const svcById=id=>SERVICES.find(s=>s.id===id);
-function hash(s){let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return h;}
+<section class="mine" id="mine" aria-labelledby="h-mine">
+  <h2 id="h-mine">Мои записи</h2>
+  <p class="note" id="empty">Пока пусто. Запись появится здесь, и её можно будет отменить.</p>
+  <ul id="list"></ul>
+</section>
+</main>
 
-// Сетка начала слотов: с 10:00 по 20:30, шаг 30 минут. Работаем до 21:00.
-const GRID=[];
-for(let m=10*60;m<=20*60+30;m+=30)GRID.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));
-
-function isPast(date,time){
-  const [h,m]=time.split(':').map(Number);
-  const t=new Date(date+'T00:00:00');t.setHours(h,m,0,0);
-  return t<new Date();
-}
-
-// Для каждого слота: можно ли начать услугу в это время у этого мастера.
-function dayGrid(master,date,svcId){
-  const k=svcById(svcId).min/30;
-  const occ=new Set();
-  getBookings().filter(b=>b.status==='active'&&b.master===master&&b.date===date).forEach(b=>{
-    const i=GRID.indexOf(b.time);const kb=svcById(b.svc).min/30;
-    for(let j=0;j<kb;j++)occ.add(i+j);
-  });
-  // Демо-занятость: часть слотов уже «забронирована» другими клиентами.
-  const free=GRID.map((t,i)=>!occ.has(i)&&hash(master+date+t)%3!==0&&!isPast(date,t));
-  return GRID.map((t,i)=>{
-    let ok=true;
-    for(let j=0;j<k;j++){if(!free[i+j]){ok=false;break;}}
-    return {t,ok};
-  });
-}
-
-function err(m){$('err').textContent=m||'';}
-
-const st={svc:'cut',master:'Арман',date:iso(new Date()),time:null};
-
-function renderSvc(){
-  const box=$('svc');box.innerHTML='';
-  SERVICES.forEach(s=>{
-    const el=document.createElement('div');
-    el.className='opt'+(st.svc===s.id?' on':'');
-    el.innerHTML='<div>'+s.name+'<small>'+s.sub+'</small></div><div class="price">'+fmt(s.price)+'</div>';
-    el.onclick=()=>{st.svc=s.id;st.time=null;renderAll();};
-    box.appendChild(el);
-  });
-}
-function renderMasters(){
-  const box=$('masters');box.innerHTML='';
-  MASTERS.forEach(m=>{
-    const el=document.createElement('div');
-    el.className='chip'+(st.master===m?' on':'');
-    el.textContent=m;
-    el.onclick=()=>{st.master=m;st.time=null;renderAll();};
-    box.appendChild(el);
-  });
-}
-function renderDates(){
-  const box=$('dates');box.innerHTML='';
-  const base=new Date();base.setHours(0,0,0,0);
-  for(let i=0;i<7;i++){
-    const d=new Date(base);d.setDate(base.getDate()+i);
-    const v=iso(d);
-    const el=document.createElement('div');
-    el.className='chip'+(st.date===v?' on':'');
-    el.innerHTML='<div class="wd">'+WD[d.getDay()]+'</div>'+d.getDate()+' '+MONTHS[d.getMonth()];
-    el.onclick=()=>{st.date=v;st.time=null;renderAll();};
-    box.appendChild(el);
-  }
-}
-function renderSlots(){
-  const box=$('slots');box.innerHTML='';
-  if(!st.svc||!st.master||!st.date){box.innerHTML='<div class="muted">Выберите услугу, мастера и дату.</div>';return;}
-  const grid=dayGrid(st.master,st.date,st.svc);
-  if(st.time&&!grid.find(x=>x.t===st.time&&x.ok))st.time=null;
-  grid.forEach(x=>{
-    const el=document.createElement('div');
-    el.className='chip'+(st.time===x.t?' on':'')+(x.ok?'':' off');
-    el.textContent=x.t;
-    if(x.ok)el.onclick=()=>{st.time=x.t;renderAll();};
-    box.appendChild(el);
-  });
-}
-function renderSum(){
-  const s=svcById(st.svc);
-  const lines=[
-    s?s.name+' · '+fmt(s.price):'Услуга не выбрана',
-    st.master?'Мастер: '+st.master:'Мастер не выбран',
-    st.date&&st.time?'Когда: '+fmtDate(st.date)+', '+st.time:'Дата и время не выбраны'
-  ];
-  $('sum').innerHTML=lines.join('<br>');
-  $('go').disabled=!(s&&st.master&&st.date&&st.time);
-}
-function renderMine(){
-  const all=getBookings().slice().reverse();
-  $('cnt').textContent=all.filter(b=>b.status==='active').length;
-  $('mine').hidden=all.length===0;
-  const list=$('list');list.innerHTML='';
-  all.forEach(b=>{
-    const s=svcById(b.svc);
-    const el=document.createElement('div');
-    el.className='item';
-    el.innerHTML='<div><b>'+fmtDate(b.date)+', '+b.time+'</b> · '+esc(s.name)+
-      '<div class="muted">'+esc(b.master)+' · '+esc(b.name)+' · '+esc(b.phone)+'</div></div>'+
-      (b.status==='active'?'<button class="btn ghost small" data-id="'+esc(b.id)+'">Отменить</button>':'<span class="muted">отменена</span>');
-    list.appendChild(el);
-  });
-  list.querySelectorAll('button[data-id]').forEach(btn=>btn.onclick=()=>{
-    const arr=getBookings();const x=arr.find(b=>b.id===btn.dataset.id);
-    if(x){x.status='cancelled';setBookings(arr);renderAll();}
-  });
-}
-function renderAll(){renderSvc();renderMasters();renderDates();renderSlots();renderSum();renderMine();}
-
-$('go').onclick=()=>{
-  err('');
-  const name=$('name').value.trim();
-  const phone=$('phone').value.trim();
-  if(name.length<2)return err('Напишите имя, хотя бы два символа.');
-  if(phone.replace(/\D/g,'').length<10)return err('Проверьте телефон: нужно 10 цифр.');
-  const still=dayGrid(st.master,st.date,st.svc).find(x=>x.t===st.time&&x.ok);
-  if(!still){st.time=null;renderAll();return err('Это время уже занято. Выберите другое.');}
-  const arr=getBookings();
-  arr.push({id:Date.now().toString(36),svc:st.svc,master:st.master,date:st.date,time:st.time,name,phone,note:$('note').value.trim(),status:'active'});
-  setBookings(arr);
-  $('done').innerHTML='<div class="ok">Записали: '+fmtDate(st.date)+' в '+st.time+', мастер '+esc(st.master)+'. Подтверждение придёт на указанный номер.</div>';
-  $('name').value='';$('phone').value='';$('note').value='';
-  st.time=null;
-  renderAll();
-};
-$('myBtn').onclick=()=>{$('mine').hidden=false;$('mine').scrollIntoView({behavior:'smooth'});};
-renderAll();
-</script>
+<footer>«Бритва» придумана для портфолио. Такого барбершопа нет, цены условные, записи остаются только в вашем браузере. <a href="https://github.com/121kirillmorti/barber-booking-demo">Код на GitHub</a></footer>
+<script src="hair.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
